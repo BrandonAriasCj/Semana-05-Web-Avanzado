@@ -44,6 +44,13 @@ class TicketService {
     return this.repo.findAll();
   }
 
+  listPaginated(page = 1, limit = 10) {
+    const pageNum = Math.max(1, parseInt(page) || 1);
+    const limitNum = Math.max(1, Math.min(100, parseInt(limit) || 10));
+    
+    return this.repo.findAllPaginated(pageNum, limitNum);
+  }
+
   deleteTicket(id) {
     const deleted = this.repo.delete(id);
     if (!deleted) {

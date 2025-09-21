@@ -51,6 +51,30 @@ class BaseRepository {
     this._writeDB(db);
     return true;
   }
+
+  findAllPaginated(page = 1, limit = 10) {
+    const db = this._readDB();
+    const allItems = db[this.entityName];
+    const totalItems = allItems.length;
+    const totalPages = Math.ceil(totalItems / limit);
+    
+    const validPage = Math.max(1, Math.min(page, totalPages || 1));
+    
+    const offset = (validPage - 1) * limit;
+    const paginatedItems = allItems.slice(offset, offset + limit);
+    
+    return {
+      data: paginatedItems,
+      pagination: {
+        currentPage: validPage,
+        totalPages: totalPages || 1,
+        totalItems,
+        limit,
+        hasNextPage: validPage < totalPages,
+        hasPrevPage: validPage > 1
+      }
+    };
+  }
 }
 
 module.exports = BaseRepository;

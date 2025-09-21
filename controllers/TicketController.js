@@ -1,5 +1,7 @@
 const TicketService = require("../services/TicketService");
+const NotificationService = require("../services/NotificationService");
 const service = new TicketService();
+const notificationService = new NotificationService();
 
 exports.create = (req, res) => {
   const ticket = service.createTicket(req.body);
@@ -7,7 +9,16 @@ exports.create = (req, res) => {
 };
 
 exports.list = (req, res) => {
-  res.status(200).json(service.list());
+  const { page, limit } = req.query;
+  
+  // If pagination parameters are provided, use paginated response
+  if (page !== undefined || limit !== undefined) {
+    const result = service.listPaginated(page, limit);
+    res.status(200).json(result);
+  } else {
+    // Default behavior: return all tickets
+    res.status(200).json(service.list());
+  }
 };
 
 exports.assign = (req, res) => {
@@ -33,4 +44,23 @@ exports.delete = (req, res) => {
   } catch (err) {
     res.status(404).json({ message: err.message });
   }
-}
+};
+
+exports.getNotifications = (req, res) => {
+  const { id } = req.params;
+  
+  // Verify that the ticket exists first
+  const ticket = service.list().find(t => t.id === id);
+  if (!ticket) {
+    return res.status(404).json({ error: "Ticket no encontrado" });
+  }
+  
+  // Get notifications for this ticket
+  const notifications = notificationService.getByTicketId(id);
+  
+  res.status(200).json({
+    ticketId: id,
+    ticketTitle: ticket.title,
+    notifications: notifications
+  });
+};

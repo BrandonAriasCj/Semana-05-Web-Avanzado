@@ -34,5 +34,9 @@ class NotificationService {
   list() {
     return this.repo.findAll();
   }
+
+  getByTicketId(ticketId) {
+    return this.repo.findByTicketId(ticketId);
+  }
 }
 module.exports = NotificationService;
