@@ -1,0 +1,40 @@
+{
+  "tickets": [],
+  "notifications": [
+    {
+      "id": "c4710ca8-1333-4131-9c9d-93bb03842c22",
+      "type": "email",
+      "message": "Nuevo ticket creado: Problema 1",
+      "status": "pending",
+      "ticketId": "a8cb7c37-2a02-453f-9bdb-1a69e1410b7c"
+    },
+    {
+      "id": "ff2d041a-119c-4a73-b726-9758fb5b4ca9",
+      "type": "email",
+      "message": "El ticket a8cb7c37-2a02-453f-9bdb-1a69e1410b7c fue asignado a sdfsd",
+      "status": "pending",
+      "ticketId": "a8cb7c37-2a02-453f-9bdb-1a69e1410b7c"
+    },
+    {
+      "id": "401a5b40-8c1a-4362-95c4-8b90525af925",
+      "type": "email",
+      "message": "El ticket a8cb7c37-2a02-453f-9bdb-1a69e1410b7c fue asignado a Usuario Test",
+      "status": "pending",
+      "ticketId": "a8cb7c37-2a02-453f-9bdb-1a69e1410b7c"
+    },
+    {
+      "id": "98639c93-b044-43f6-8db0-c2bf78537bd0",
+      "type": "push",
+      "message": "El ticket a8cb7c37-2a02-453f-9bdb-1a69e1410b7c cambió a undefined",
+      "status": "pending",
+      "ticketId": "a8cb7c37-2a02-453f-9bdb-1a69e1410b7c"
+    },
+    {
+      "id": "5a061968-50c6-4abd-9581-3fc8ae35b947",
+      "type": "push",
+      "message": "El ticket a8cb7c37-2a02-453f-9bdb-1a69e1410b7c cambió a Asignado",
+      "status": "pending",
+      "ticketId": "a8cb7c37-2a02-453f-9bdb-1a69e1410b7c"
+    }
+  ]
+}
